@@ -1,0 +1,37 @@
+composer -v
+php -v
+node -v
+xampp -v
+cd C:\xampp\htdocs\SimplePos_Demo
+dir composer.json
+composer install
+C:\xampp\php\php.ini
+php -m
+php -m | findstr /I "gd sodium"
+cd C:\xampp\htdocs\SimplePos_Demo
+composer install
+C:\xampp\php\php.ini
+php -m | findstr /I "zip"
+cd C:\xampp\htdocs\SimplePos_Demo
+composer install
+npm install
+php artisan audit:fix
+npm run build
+php artisan serve
+composer u
+npm i
+php artisan migrate
+npm run build
+php artisan serve
+php artian passport:keys
+php artisan passport:keys
+php artisan passport:client --personal
+php artisan serve
+php artisan key:generate
+php artisan serve
+C:\xampp\htdocs\SimplePos_Demo\app\Livewire\Admin\Auth\Adminloginlivewire.php
+php artisan serve
+php artisan tinker
+history
+doskey /history
+doskey /history > commands.txt

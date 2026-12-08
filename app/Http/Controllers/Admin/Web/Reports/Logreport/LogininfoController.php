@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Web\Reports\Logreport;
+
+use App\Http\Controllers\Controller;
+use Illuminate\View\View;
+
+class LogininfoController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('permission:Login Logs Report');
+    }
+    public function logininfo(): View
+    {
+        return view('admin.reports.logs.logininfo');
+    }
+}

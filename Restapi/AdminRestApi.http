@@ -1,0 +1,659 @@
+@baseurl = http://127.0.0.1:8000/api/v1/admin
+
+# @baseurl = https://pos.starpos.in/api/v1/admin
+
+# @baseurl = https://simplepos.8queensdemo.in/api/v1/admin
+
+# @baseurl = https://phplaravel-958502-3961169.cloudwaysapps.com/api/v1/admin
+
+@token  =eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiNTY1YmExMmE1N2UyODRmYmEyZDI1ODhlYTQ0NmY2OWI3NDJkODdmYzA2NGJmZWJmOWJlZWIwMDE0ODM4MTNhZjg0ZWFmZGNiYTZjMzBkMzAiLCJpYXQiOjE3MTc5ODkyOTcuNTQ0MDU5LCJuYmYiOjE3MTc5ODkyOTcuNTQ0MDY1LCJleHAiOjE3NDk1MjUyOTcuMTQwMDM3LCJzdWIiOiIxIiwic2NvcGVzIjpbImFkbWluIl19.QWcr_lBZ_pjCfKJXz8CFkC2P_8gNoCW3MQ8yN51JJpziH4Bm6U63sH3iWc2rbntjyBr-kYth9EtAPqSvJb3yIFkGHFbERyx9qbmFM7ZmfAjPOryYfTIKVZaKz_VjBcByCj4uX0EcxYGz2pkOw-Syy6FjIOeRQPTvORg8jMk9-c4i_P2XWmouaawbXZE13V1n9eukg9bFXCmr2qZLPn-9rt5oVAsdttaJcT5nQQ7SjsW4Hc4jInd0S-09cwtvoed1mOx_1dLoWZavi0qUV_KghDJWYY7CTK7PBHn3jUrIVoMbZp2CGmqvwiKybfa9ET4CLx71bRxa6r6xL_iJJdpx8QrkjtuoCR4y9FdEj9rZl4DwYH2crsObKC3yr7zO12JP6dWtFyxkO7D3ekJjdPLOT15IgY71FYsHjjo9FrvFrE2zWtWuoVdTUK2QQVTjdiHztB1Y3_WmEUsIg5j383_IqL1yexF7XNSpgs1QCjJ51igY14Vf1isRcJcGLvj251rt-Lud07ZBuDUZxN6bgeNQve0cZGTjX2TB_3A615KsfDYc2AUBpVBZh6Oyp8-bW3ic-FjsPNHW21L0nefdEgANt_G9i94pmGSFl8wwFYDRrCQq2BgNupURX0I6ZZn-ZGpj5tQQZXIHbz5BpEiE7BB-BlaGeWl8TCIcmvzHuHW4vs8
+@phone = "1234567890"
+@loginsessionid = "47ea8f23-40ce-4255-a8bb-01f66a2e6b16"
+
+@password = "12345678"
+
+### 1) admin password login
+
+POST {{baseurl}}/adminpasswordlogin
+content-type: application/json
+Accept: Application/json
+
+{
+    "phone" : {{phone}},
+    "password" :  {{password}}
+}
+
+### 2) admin logout
+
+GET {{baseurl}}/adminlogout
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+
+### 3) admin support
+POST {{baseurl}}/adminsupport
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "type" : 4,
+    "panel" : 3
+}
+
+### 4) GET ADMIN PROFILE
+
+GET {{baseurl}}/admingetprofile
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+
+### 5) ADMIN CHANGE PASSWORD
+
+POST {{baseurl}}/adminchangepassword
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "current_password": 123456780,
+    "password": 12345678,
+    "password_confirmation": 12345678
+}
+
+### 6) admin Faq
+
+POST {{baseurl}}/adminfaq
+content-type: application/json
+Accept: Application/jsonj
+Authorization: Bearer {{token}}
+
+{
+    "panel" : 2
+}
+
+### 7) admin Fcm
+
+POST {{baseurl}}/adminsavedeviceinfo
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "device_token": "sdfdfd",
+    "device_model" : "test",
+    "device_brand" : "testt",
+    "device_manufacturer" : "test",
+    "no_of_cores" : "test",
+    "computer_name" : "two",
+    "user_name" : "testtt",
+    "editionid" : "test",
+    "productid" : "12test",
+    "product_name" : "test",
+    "register_owner" : "test",
+    "deviceid" : "test",
+    "host_name" : "text",
+    "arch" : "123",
+    "kernel_version" : "v2311",
+    "major_version" : "23",
+    "minor_version" : "16",
+    "patch_version" : "3",
+    "os_release" : "version 1.3",
+    "active_cpus" : "8",
+    "memory_size" : "2134566",
+    "cpu_frequency" : "321456",
+    "system_guid" : "321222"
+
+
+}
+
+### 8) NOTIFICATION
+
+GET {{baseurl}}/adminnotification
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 9) CUSTOMER
+
+POST {{baseurl}}/admincustomerlistandsearch
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search": "Raju"
+}
+
+
+### 10) PRODUCT CATEGORY
+
+POST {{baseurl}}/adminsearchproductcategory
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search": "Milk"
+}
+
+### 11) PRODUCT
+
+POST {{baseurl}}/adminsearchproduct
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search": "",
+    "productcategory_uuid": ""
+}
+
+### 12) OVERALL PRODUCT SEARCH
+
+POST {{baseurl}}/adminoverallproductsearch
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "productcategory_uuid":"b57022a9-e6ae-4493-83c2-a830948baf66",
+    "search": ""
+}
+
+### 14) INDIVIDUAL HISTORY
+
+POST {{baseurl}}/individualhistory
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search": ""
+}
+
+### 16) OVERALL HISTORY
+
+POST {{baseurl}}/adminoverallorderhistory
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search": ""
+}
+
+### 16) OVERALL HISTORY
+
+POST {{baseurl}}/showorderbyuuid
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid": "fcc347f2-9d19-483e-8dab-ea014363d20a"
+}
+
+### 16) OVERALL HISTORY
+
+POST {{baseurl}}/adminplaceorder
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "salesdetails": {
+                        "transaction_id" :"",
+                        "sales_uuid" : "",
+                        "customer_uuid" : "",
+                        "customer_name" : "Sabari Raj",
+                        "customer_phone" : "8056845114",
+                        "sub_total" : "340",
+                        "discount" : "",
+                        "extra_charges" : "2.50",
+                        "received_amount" : "350",
+                        "remaining_amount" : "0",
+                        "total":"342.50",
+                        "roundoff":"0.50",
+                        "grandtotal":"343",
+                        "mode":1,
+                        "source_type" : 2,
+                        "is_hold":false,
+                        "salesitem":
+                        [
+                            {
+                                "saleitem_uuid":"",
+                                "product_uuid": "2f14d410-02d3-4e4d-8971-e5639f61a212",
+                                "price":"100",
+                                "quantity":1,
+                                "total":100
+                            },
+                            {
+                                "saleitem_uuid":"",
+                                "product_uuid": "8c84e174-e160-49f7-95b8-18519a7c8fa1",
+                                "price":"240",
+                                "quantity":1,
+                                "total":240
+                            }
+                        ]
+                    }
+}
+
+### 16) OVERALL HISTORY
+
+GET {{baseurl}}/admindashboard
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 16) OVERALL HISTORY
+
+GET {{baseurl}}/adminpossetting
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 16) OVERALL HISTORY
+
+POST {{baseurl}}/admingetcustomerorder
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid": "8c3e26ae-d678-42e9-9b25-0f1a36e26b20",
+    "search":"S-00000"
+}
+
+### 16) OVERALL HISTORY
+
+GET {{baseurl}}/admingetuomlist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 16) CREATE CUSTOMER
+
+POST {{baseurl}}/admincreatecustomer
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "47968e5e-e724-474b-ab1e-938b6a3025ad",
+    "name" : "Sabari Raj",
+    "phone" : "8056851112",
+    "email" : "test1@gmail.com",
+    "active" : 1,
+    "note" : ""
+}
+
+### 16) CREATE PRODUCT
+
+POST {{baseurl}}/admincreateproduct
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "",
+    "name" : "test",
+    "productcategory_uuid" : "10930630-8f3b-42df-8ab1-460014617ce9",
+    "purchaseprice" : "10",
+    "sellingprice" : "15",
+    "sku" : "SKU-03",
+    "image" : "",
+    "uom_uuid" : "d9141577-4ecc-4648-8e9d-79555a3a51e5",
+    "note" : "",
+    "active" : 1,
+    "cgst" : 0,
+    "sgst" : 0,
+    "igst" : 0,
+    "cess" : 0,
+    "hsncode" : "201",
+    "is_nonveg" : 1
+}
+
+### 16) CREATE OR EDIT SUPPLIER
+
+POST {{baseurl}}/admincreateoreditsupplier
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "",
+    "name" : "test",
+    "phone" : "1234561234",
+    "email" : "test@gmail.com",
+    "gst" : "123456123412341",
+    "pan" : "2324324322",
+    "cpname" : "test1",
+    "cpphone" : "1234512345",
+    "cpmail" : "testcp@gmail.com",
+    "address" : "test address",
+    "note" : "",
+    "active" : 1
+}
+
+### 16) SUPPLIER LIST
+
+POST {{baseurl}}/adminsupplierlist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search" : ""
+}
+
+### 16) SHOW SUPPLIER
+
+POST {{baseurl}}/adminshowsupplier
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "0ec493e8-c8e0-4b4e-8696-d505bd355c70"
+}
+
+### 16) SUPPLIER LIST
+
+GET {{baseurl}}/admingetexpensecategorylist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 16) CREATE OR EDIT EXPENSE
+
+POST {{baseurl}}/admincreateoreditexpense
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "",
+    "name" : "test",
+    "date" : "27-10-2023",
+    "expensecategory_uuid" : "00ade606-d611-4397-8d36-ced60e690da9",
+    "amount" : "100",
+    "note" : "",
+    "active" : 1
+}
+
+### 16) EXPENSE LIST
+
+POST {{baseurl}}/adminexpenselist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search" : ""
+}
+
+### 16) SHOW EXPENSE
+
+POST {{baseurl}}/adminshowexpense
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "4a741f91-1aa7-4df4-af37-a1833e7fe3c7"
+}
+
+### 16) CREATE OR EDIT EXPENSE
+
+POST {{baseurl}}/admincreateoreditpurchase
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "salesdetails": {
+                        "purchase_uuid" : "",
+                        "supplier_uuid" : "",
+                        "purchase_date" : "",
+                        "sub_total" : "",
+                        "freight_charges" : "",
+                        "adjustment" : "",
+                        "discount" : "",
+                        "total" : "",
+                        "roundoff" : "",
+                        "grandtotal" : "",
+                        "note" : "",
+                        "source_type" : "",
+                        "salesitem":
+                        [
+                            {
+                                "saleitem_uuid":"",
+                                "product_uuid": "117eaee7-7364-41f1-ae6c-3be92ee371a1",
+                                "price":"100",
+                                "quantity":1,
+                                "total":100
+                            },
+                            {
+                                "saleitem_uuid":"",
+                                "product_uuid": "dd5833d3-1619-4a09-9ea2-64c522385667",
+                                "price":"240",
+                                "quantity":1,
+                                "total":240
+                            }
+                        ]
+                    }
+}
+
+### 16) EXPENSE LIST
+
+POST {{baseurl}}/adminpurchaselist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search" : ""
+}
+
+### 16) SHOW EXPENSE
+
+POST {{baseurl}}/adminshowpurchase
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "b81a7c6a-134f-46e7-a3c9-119461f30c79"
+}
+
+### 16) EXPENSE LIST
+
+POST {{baseurl}}/adminholdorderlist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search" : ""
+}
+
+### 16) SHOW hold order
+
+POST {{baseurl}}/admingetholdorder
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "5f09622c-a936-4960-8f00-a31522c15eb2"
+}
+
+### 16) Delete Order item in edit
+
+POST {{baseurl}}/admindeleteorderitem
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "5f09622c-a936-4960-8f00-a31522c15eb2"
+}
+
+### 16) Delete Hold Order from hold list
+
+POST {{baseurl}}/admindeleteholdorder
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "5f09622c-a936-4960-8f00-a31522c15eb2"
+}
+
+### 16) Delete Hold Order item
+
+POST {{baseurl}}/admindeleteorderitem
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : "5f09622c-a936-4960-8f00-a31522c15eb2"
+}
+
+### 16) Sale return list
+
+POST {{baseurl}}/admingetsalereturnlist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search" : ""
+}
+
+### 16) Show Sale return by uuid
+
+POST {{baseurl}}/admingetsalereturnbyuuid
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "uuid" : ""
+}
+
+
+### 16) NOTIFIATION
+
+GET {{baseurl}}/adminnotificationlist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 16) MARK AS READ
+
+GET {{baseurl}}/adminnotificationmarkasread
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 16) SALE CANCEL MASTER LIST
+
+GET {{baseurl}}/salecancelmasterlist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+### 16) SALE CANCEL
+
+POST {{baseurl}}/salecancel
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "sale_uuid" : "e5cc85a7-ba2c-4134-b38d-925ed11161b4",
+    "salecancelmaster_uuid" : "a66de841-1478-42cc-b000-2118ee95bec9",
+    "cancelnote": "testing"
+}
+
+### 16) SALE CANCEL
+
+POST {{baseurl}}/adminsendredeemotp
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "phone" : "8056845114",
+    "grandtotal":250,
+    "redeem":""
+}
+
+### 16) SALE CANCEL
+
+POST {{baseurl}}/adminverifyredeemotp
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "phone" : "8056845114",
+    "sys_id":"52ecgcasssa",
+    "otp":"123456"
+}
+
+### 16) SALE CANCEL
+
+POST {{baseurl}}/adminresendredeemotp
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "phone" : "8056845114"
+}
+
+### 16) SALE CANCEL MASTER LIST
+
+GET {{baseurl}}/adminsyncproductcategorylist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+#### 17) ITEMON OFF LIST
+
+POST {{baseurl}}/admingetitemwiselist
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "search" : ""
+}
+
+#### 18) ITEMON OFF LIST
+
+POST {{baseurl}}/adminitemonoff
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+ "uuid" : "f21a8cfc-44b9-47f7-acd3-498f54517012"
+}
+
+### 16) UPDATE TRANSACTION ID
+
+POST {{baseurl}}/adminupdateordertransactionid
+content-type: application/json
+Accept: Application/json
+Authorization: Bearer {{token}}
+
+{
+    "sale_uuid" : "00ade606-d611-4397-8d36-ced60e690da9",
+    "transaction_id": "00ade606-d611-4397"
+}
